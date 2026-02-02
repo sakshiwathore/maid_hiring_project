@@ -1,0 +1,236 @@
+{% extends 'main/base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Register as Maid" %} - {% trans "Maid Hiring System" %}{% endblock %}
+
+{% block content %}
+<section class="py-5" style="background: linear-gradient(135deg, #f0f4f8 0%, #e1e9f1 100%); min-height: 85vh;">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-lg" style="border-radius: 20px;">
+                    <div class="card-body p-4 p-md-5">
+
+                        <!-- HEADER -->
+                        <div class="text-center mb-5">
+                            <h2 class="fw-bold" style="color: var(--primary-indigo);">
+                                {% trans "Maid Registration Form" %}
+                            </h2>
+                            <p class="text-muted">
+                                {% trans "Fill in your details to join our network of experts" %}
+                            </p>
+                            <div class="mx-auto mt-2"
+                                style="width: 60px; height: 3px; background-color: var(--primary-soft-blue);"></div>
+                        </div>
+
+                        <!-- FORM -->
+                        <form method="POST" enctype="multipart/form-data">
+                            {% csrf_token %}
+
+                            <div class="row g-4">
+
+                                <!-- Full Name -->
+                                <div class="col-12 col-md-6">
+                                    <label class="form-label fw-bold small">
+                                        {% trans "Full Name" %}
+                                    </label>
+                                    {{ form.name }}
+                                    {% if form.name.errors %}
+                                    <div class="text-danger small">{{ form.name.errors }}</div>
+                                    {% endif %}
+                                </div>
+
+                                <!-- Email -->
+                                <div class="col-12 col-md-6">
+                                    <label class="form-label fw-bold small">
+                                        {% trans "Email Address (Read-only)" %}
+                                    </label>
+                                    {{ form.email }}
+                                    {% if form.email.errors %}
+                                    <div class="text-danger small">{{ form.email.errors }}</div>
+                                    {% endif %}
+                                </div>
+
+                                <!-- Mobile -->
+                                <div class="col-12 col-md-6">
+                                    <label class="form-label fw-bold small">
+                                        {% trans "Mobile Number" %}
+                                    </label>
+                                    {{ form.mobile_number }}
+                                    {% if form.mobile_number.errors %}
+                                    <div class="text-danger small">{{ form.mobile_number.errors }}</div>
+                                    {% endif %}
+                                </div>
+
+                                <!-- Location -->
+                                <div class="col-12 col-md-6">
+                                    <label class="form-label fw-bold small">
+                                        {% trans "Location" %}
+                                    </label>
+                                    {{ form.location }}
+                                    {% if form.location.errors %}
+                                    <div class="text-danger small">{{ form.location.errors }}</div>
+                                    {% endif %}
+                                </div>
+
+                                <!-- Salary -->
+                                <div class="col-12">
+                                    <label class="form-label fw-bold small">
+                                        {% trans "Expected Monthly Salary (₹)" %}
+                                    </label>
+                                    {{ form.expected_salary }}
+                                    {% if form.expected_salary.errors %}
+                                    <div class="text-danger small">{{ form.expected_salary.errors }}</div>
+                                    {% endif %}
+                                </div>
+
+                                <!-- Skills -->
+                                <div class="col-12">
+                                    <label class="form-label fw-bold small d-block mb-3">
+                                        {% trans "Skills & Expertise" %}
+                                    </label>
+                                    <div class="row g-3">
+                                        {% for choice in form.skills %}
+                                        <div class="col-12 col-sm-6 col-md-4">
+                                            <div
+                                                class="form-check p-3 border rounded-3 skill-card h-100 transition-all">
+                                                {{ choice.tag }}
+                                                <label class="form-check-label ms-2" for="{{ choice.id_for_label }}">
+                                                    {{ choice.choice_label }}
+                                                </label>
+                                            </div>
+                                        </div>
+                                        {% endfor %}
+                                    </div>
+                                    {% if form.skills.errors %}
+                                    <div class="text-danger small mt-2">{{ form.skills.errors }}</div>
+                                    {% endif %}
+                                </div>
+
+                                <!-- Aadhaar -->
+                                <div class="col-12 col-md-6">
+                                    <label class="form-label fw-bold small">
+                                        {% trans "Aadhaar Document (PDF/JPG/PNG)" %}
+                                    </label>
+                                    <div class="custom-file-input-wrapper position-relative">
+                                        {{ form.aadhaar_document }}
+                                        <div
+                                            class="d-flex align-items-center border rounded-3 overflow-hidden bg-white">
+                                            <label for="{{ form.aadhaar_document.id_for_label }}"
+                                                class="btn btn-light border-end m-0 px-3 py-2 text-nowrap pointer-event">
+                                                {% trans "Choose File" %}
+                                            </label>
+                                            <span class="ps-3 text-muted small text-truncate" id="aadhaar-file-name">
+                                                {% trans "No file chosen" %}
+                                            </span>
+                                        </div>
+                                    </div>
+                                    {% if form.aadhaar_document.errors %}
+                                    <div class="text-danger small">{{ form.aadhaar_document.errors }}</div>
+                                    {% endif %}
+                                </div>
+
+                                <!-- Police Verification -->
+                                <div class="col-12 col-md-6">
+                                    <label class="form-label fw-bold small">
+                                        {% trans "Police Verification (PDF/JPG/PNG)" %}
+                                    </label>
+                                    <div class="custom-file-input-wrapper position-relative">
+                                        {{ form.police_verification }}
+                                        <div
+                                            class="d-flex align-items-center border rounded-3 overflow-hidden bg-white">
+                                            <label for="{{ form.police_verification.id_for_label }}"
+                                                class="btn btn-light border-end m-0 px-3 py-2 text-nowrap pointer-event">
+                                                {% trans "Choose File" %}
+                                            </label>
+                                            <span class="ps-3 text-muted small text-truncate" id="police-file-name">
+                                                {% trans "No file chosen" %}
+                                            </span>
+                                        </div>
+                                    </div>
+                                    {% if form.police_verification.errors %}
+                                    <div class="text-danger small">{{ form.police_verification.errors }}</div>
+                                    {% endif %}
+                                </div>
+
+                                <!-- Submit -->
+                                <div class="col-12 mt-5">
+                                    <button type="submit" class="btn btn-primary-soft w-100 py-3 fw-bold shadow-sm"
+                                        style="font-size: 1.1rem; border-radius: 12px;">
+                                        {% trans "Submit Registration" %}
+                                    </button>
+                                </div>
+
+                            </div>
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .skill-card {
+        background-color: #fff;
+        transition: all 0.2s ease-in-out;
+    }
+
+    .skill-card:hover {
+        border-color: var(--primary-soft-blue) !important;
+        background-color: #f8fbff;
+        transform: translateY(-2px);
+    }
+
+    .form-check-input:checked+.form-check-label {
+        font-weight: 600;
+        color: var(--primary-soft-blue);
+    }
+
+    .transition-all {
+        transition: all 0.2s ease-in-out;
+    }
+
+    /* Custom File Input Styles */
+    .custom-file-input-wrapper input[type="file"] {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        cursor: pointer;
+        z-index: 10;
+    }
+
+    .custom-file-input-wrapper label {
+        z-index: 5;
+        cursor: pointer;
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Helper to update file name on selection
+        function setupFileInput(inputId, spanId) {
+            const input = document.getElementById(inputId);
+            const span = document.getElementById(spanId);
+
+            if (input && span) {
+                input.addEventListener('change', function (e) {
+                    if (e.target.files.length > 0) {
+                        span.textContent = e.target.files[0].name;
+                    } else {
+                        span.textContent = "{% trans 'No file chosen' %}";
+                    }
+                });
+            }
+        }
+
+        setupFileInput('id_aadhaar_document', 'aadhaar-file-name');
+        setupFileInput('id_police_verification', 'police-file-name');
+    });
+</script>
+</style>
+{% endblock %}

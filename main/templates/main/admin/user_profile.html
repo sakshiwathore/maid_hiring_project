@@ -1,0 +1,132 @@
+{% extends 'main/base.html' %}
+{% load i18n %}
+
+{% block title %}
+{% trans "User Profile" %} - {% trans "Admin Dashboard" %}
+{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-light">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+
+                <div class="card border-0 shadow-lg p-4" style="border-radius: 20px;">
+
+                    <!-- USER HEADER -->
+                    <div class="text-center mb-4">
+                        <div class="bg-primary-soft text-primary rounded-circle
+                                    d-inline-flex align-items-center justify-content-center mb-3"
+                            style="width:80px;height:80px;font-size:2rem;">
+                            {{ user_obj.username|slice:":1"|upper }}
+                        </div>
+
+                        <h3 class="fw-bold text-dark">
+                            {% if profile and profile.full_name %}
+                            {{ profile.full_name }}
+                            {% elif maid_profile and maid_profile.name %}
+                            {{ maid_profile.name }}
+                            {% else %}
+                            {{ user_obj.username }}
+                            {% endif %}
+                        </h3>
+
+                        <span class="badge bg-secondary rounded-pill px-3">
+                            {% if profile and profile.role %}
+                            {{ profile.role|capfirst }}
+                            {% else %}
+                            {% trans "User" %}
+                            {% endif %}
+                        </span>
+                    </div>
+
+                    <!-- DETAILS -->
+                    <div class="p-3 bg-light rounded-3 mb-4">
+                        <div class="row g-3">
+
+                            <div class="col-12">
+                                <label class="small text-muted d-block">
+                                    {% trans "Email Address" %}
+                                </label>
+                                <span class="fw-bold">{{ user_obj.email }}</span>
+                            </div>
+
+                            <hr class="my-2 opacity-10">
+
+                            <div class="col-12">
+                                <label class="small text-muted d-block">
+                                    {% trans "Mobile Number" %}
+                                </label>
+                                <span class="fw-bold">
+                                    {% if profile and profile.phone_number %}
+                                    {{ profile.phone_number }}
+                                    {% elif maid_profile and maid_profile.mobile_number %}
+                                    {{ maid_profile.mobile_number }}
+                                    {% else %}
+                                    {% trans "Not Provided" %}
+                                    {% endif %}
+                                </span>
+                            </div>
+
+                            <hr class="my-2 opacity-10">
+
+                            <div class="col-12">
+                                <label class="small text-muted d-block">
+                                    {% trans "Location" %}
+                                </label>
+                                <span class="fw-bold">
+                                    {% if profile and profile.location %}
+                                    {{ profile.location }}
+                                    {% elif maid_profile and maid_profile.location %}
+                                    {{ maid_profile.location }}
+                                    {% else %}
+                                    {% trans "Not Provided" %}
+                                    {% endif %}
+                                </span>
+                            </div>
+
+                            {% if maid_profile %}
+                            <hr class="my-2 opacity-10">
+                            <div class="col-12">
+                                <label class="small text-muted d-block">
+                                    {% trans "Maid Status" %}
+                                </label>
+                                <span class="badge
+                                    {% if maid_profile.status == 'verified' %}
+                                        bg-success
+                                    {% else %}
+                                        bg-warning
+                                    {% endif %}">
+                                    {% if maid_profile.status == 'verified' %}
+                                    {% trans "Verified" %}
+                                    {% else %}
+                                    {{ maid_profile.status|capfirst }}
+                                    {% endif %}
+                                </span>
+                            </div>
+                            {% endif %}
+
+                        </div>
+                    </div>
+
+                    <!-- ACTION -->
+                    <div class="d-grid">
+                        <a href="{% url 'admin_dashboard' %}"
+                            class="btn btn-outline-secondary py-3 fw-bold rounded-pill">
+                            {% trans "Back to Dashboard" %}
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .bg-primary-soft {
+        background-color: #e7f1ff;
+    }
+</style>
+{% endblock %}

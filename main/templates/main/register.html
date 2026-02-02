@@ -1,0 +1,72 @@
+{% extends 'main/base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Register" %} - {% trans "Maid Hiring System" %}{% endblock %}
+
+{% block content %}
+<section class="py-5" style="background: linear-gradient(135deg, #f0f4f8 0%, #e1e9f1 100%); min-height: 80vh;">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-5">
+                <div class="card border-0 shadow-lg" style="border-radius: 20px;">
+                    <div class="card-body p-5">
+                        <div class="text-center mb-4">
+                            <h2 class="fw-bold" style="color: var(--primary-indigo);">{% trans "Create Account" %}</h2>
+                            <p class="text-muted">{% trans "Join our community today" %}</p>
+                        </div>
+
+                        <form method="POST">
+                            {% csrf_token %}
+                            <div class="mb-3">
+                                <label class="form-label fw-bold small">{% trans "Full Name" %}</label>
+                                <input type="text" name="full_name" class="form-control" placeholder="John Doe" required
+                                    style="border-radius: 10px; padding: 12px;">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-bold small">{% trans "Email Address" %}</label>
+                                <input type="email" name="email" class="form-control" placeholder="john@example.com"
+                                    required style="border-radius: 10px; padding: 12px;">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-bold small">{% trans "Phone Number" %}</label>
+                                <input type="tel" name="phone_number" class="form-control" placeholder="+91 1234567890"
+                                    required style="border-radius: 10px; padding: 12px;">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-bold small">{% trans "Select Role" %}</label>
+                                <select name="role" class="form-select" required
+                                    style="border-radius: 10px; padding: 12px;">
+                                    <option value="customer">{% trans "Customer (Hire a Maid)" %}</option>
+                                    <option value="maid">{% trans "Maid (Find Work)" %}</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-bold small">{% trans "Password" %}</label>
+                                <input type="password" name="password" class="form-control" placeholder="••••••••"
+                                    required style="border-radius: 10px; padding: 12px;">
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label fw-bold small">{% trans "Confirm Password" %}</label>
+                                <input type="password" name="confirm_password" class="form-control"
+                                    placeholder="••••••••" required style="border-radius: 10px; padding: 12px;">
+                            </div>
+
+                            <button type="submit" class="btn btn-primary-soft w-100 py-3 fw-bold mb-3"
+                                style="border-radius: 10px; font-size: 1.1rem;">
+                                {% trans "Register Now" %}
+                            </button>
+
+                            <div class="text-center mt-4">
+                                <p class="mb-0 text-muted">{% trans "Already have an account?" %}
+                                    <a href="{% url 'login' %}" class="fw-bold text-decoration-none"
+                                        style="color: var(--primary-soft-blue);">{% trans "Sign In" %}</a>
+                                </p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

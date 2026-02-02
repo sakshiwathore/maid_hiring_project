@@ -1,0 +1,74 @@
+{% extends 'main/base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Admin Dashboard" %}{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="mb-4 fw-bold text-center">
+            {% trans "Admin Dashboard" %}
+        </h2>
+
+        <div class="row g-4">
+
+            <!-- Total Users -->
+            <div class="col-md-3">
+                <div class="card shadow-sm border-0 text-center p-4">
+                    <h6 class="text-muted">
+                        {% trans "Total Users" %}
+                    </h6>
+                    <h3 class="fw-bold text-primary">
+                        {{ total_users }}
+                    </h3>
+                    <a href="{% url 'admin_user_list' 'total' %}"
+                       class="stretched-link"></a>
+                </div>
+            </div>
+
+            <!-- Customers -->
+            <div class="col-md-3">
+                <div class="card shadow-sm border-0 text-center p-4">
+                    <h6 class="text-muted">
+                        {% trans "Customers" %}
+                    </h6>
+                    <h3 class="fw-bold text-success">
+                        {{ customers }}
+                    </h3>
+                    <a href="{% url 'admin_user_list' 'customers' %}"
+                       class="stretched-link"></a>
+                </div>
+            </div>
+
+            <!-- Verified Maids -->
+            <div class="col-md-3">
+                <div class="card shadow-sm border-0 text-center p-4">
+                    <h6 class="text-muted">
+                        {% trans "Verified Maids" %}
+                    </h6>
+                    <h3 class="fw-bold text-info">
+                        {{ verified_maids }}
+                    </h3>
+                    <a href="{% url 'admin_user_list' 'verified' %}"
+                       class="stretched-link"></a>
+                </div>
+            </div>
+
+            <!-- Unverified Maids -->
+            <div class="col-md-3">
+                <div class="card shadow-sm border-0 text-center p-4">
+                    <h6 class="text-muted">
+                        {% trans "Unverified Maids" %}
+                    </h6>
+                    <h3 class="fw-bold text-danger">
+                        {{ unverified_maids }}
+                    </h3>
+                    <a href="{% url 'admin_user_list' 'unverified' %}"
+                       class="stretched-link"></a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+{% endblock %}

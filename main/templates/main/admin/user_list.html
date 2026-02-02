@@ -1,0 +1,130 @@
+{% extends 'main/base.html' %}
+{% load i18n %}
+
+{% block title %}{{ title }} - Admin Dashboard{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-light">
+    <div class="container py-5">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="fw-bold mb-0" style="color: var(--primary-indigo);">
+                {{ title }}
+            </h2>
+            <a href="{% url 'admin_dashboard' %}" class="btn btn-outline-soft">
+                {% trans "Back to Dashboard" %}
+            </a>
+        </div>
+
+        <div class="card border-0 shadow-sm" style="border-radius: 15px;">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+
+                    {% trans "Not Provided" as msg_not_provided %}
+
+                    <table class="table table-hover mb-0 align-middle">
+                        <thead class="bg-light">
+                            <tr>
+                                <th class="px-4 py-3 border-0">{% trans "Name" %}</th>
+                                <th class="py-3 border-0">{% trans "Email" %}</th>
+                                <th class="py-3 border-0">{% trans "Mobile Number" %}</th>
+                                <th class="px-4 py-3 border-0 text-end">{% trans "Action" %}</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                        {% for list_user in users_list %}
+                            <tr>
+
+                                <!-- NAME + INITIAL -->
+                                <td class="px-4">
+                                    <div class="d-flex align-items-center">
+
+                                        <!-- INITIAL -->
+                                        <div class="bg-primary-soft text-primary rounded-circle d-flex
+                                                    align-items-center justify-content-center me-3"
+                                             style="width: 40px; height: 40px;">
+                                            {% if list_user.profile and list_user.profile.full_name %}
+                                                {{ list_user.profile.full_name|slice:":1"|upper }}
+                                            {% elif list_user.maid_profile and list_user.maid_profile.name %}
+                                                {{ list_user.maid_profile.name|slice:":1"|upper }}
+                                            {% else %}
+                                                {{ list_user.username|slice:":1"|upper }}
+                                            {% endif %}
+                                        </div>
+
+                                        <!-- FULL NAME -->
+                                        <span class="fw-bold text-dark">
+                                            {% if list_user.profile and list_user.profile.full_name %}
+                                                {{ list_user.profile.full_name }}
+                                            {% elif list_user.maid_profile and list_user.maid_profile.name %}
+                                                {{ list_user.maid_profile.name }}
+                                            {% else %}
+                                                {{ list_user.username }}
+                                            {% endif %}
+                                        </span>
+                                    </div>
+                                </td>
+
+                                <!-- EMAIL -->
+                                <td>{{ list_user.email }}</td>
+
+                                <!-- PHONE NUMBER -->
+                                <td>
+                                    {% if list_user.profile and list_user.profile.phone_number %}
+                                        {{ list_user.profile.phone_number }}
+                                    {% elif list_user.maid_profile and list_user.maid_profile.mobile_number %}
+                                        {{ list_user.maid_profile.mobile_number }}
+                                    {% else %}
+                                        {{ msg_not_provided }}
+                                    {% endif %}
+                                </td>
+
+                                <!-- ACTION -->
+                                <td class="px-4 text-end">
+                                    {% if category == 'unverified' and list_user.maid_profile %}
+                                        <a href="{% url 'admin_maid_detail' list_user.maid_profile.id %}"
+                                           class="btn btn-primary-soft btn-sm px-3 rounded-pill hvr-grow">
+                                            {% trans "View" %}
+                                        </a>
+                                    {% else %}
+                                        <a href="{% url 'admin_user_profile' list_user.id %}"
+                                           class="btn btn-primary-soft btn-sm px-3 rounded-pill hvr-grow">
+                                            {% trans "View Profile" %}
+                                        </a>
+                                    {% endif %}
+                                </td>
+
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="4" class="text-center py-5 text-muted">
+                                    {% trans "No users found in this category." %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<style>
+.bg-primary-soft {
+    background-color: #e7f1ff;
+}
+.btn-primary-soft {
+    background-color: #e7f1ff;
+    color: #0d6efd;
+    border: none;
+}
+.btn-primary-soft:hover {
+    background-color: #0d6efd;
+    color: white;
+}
+</style>
+{% endblock %}

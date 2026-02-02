@@ -1,0 +1,122 @@
+{% extends 'main/base.html' %}
+{% load i18n %}
+
+{% block title %}
+{{ maid.name }} - {% trans "Profile" %} - {% trans "Maid Hiring System" %}
+{% endblock title %}
+
+{% block content %}
+
+<section class="py-5 bg-light min-vh-100">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+
+                <!-- Profile Header -->
+                <div class="card border-0 shadow-sm mb-4" style="border-radius: 20px;">
+                    <div class="card-body p-5">
+                        <div class="d-flex align-items-center mb-4">
+                            <div class="bg-primary-soft p-4 rounded-circle me-4">
+                                <i class="fas fa-user-circle fa-4x text-primary"></i>
+                            </div>
+                            <div>
+                                <h2 class="fw-bold text-dark mb-1">{{ maid.name }}</h2>
+                                <p class="text-muted mb-0">
+                                    <i class="fas fa-map-marker-alt me-2"></i>{{ maid.location }}
+                                </p>
+                                <span class="badge bg-success-soft text-success rounded-pill px-3 py-2 mt-2">
+                                    <i class="fas fa-check-circle me-1"></i>
+                                    {% trans "Verified Professional" %}
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="row g-4 border-top pt-4">
+                            <div class="col-md-6 border-end">
+                                <label class="small text-muted text-uppercase fw-bold d-block mb-1">
+                                    {% trans "Expected Salary" %}
+                                </label>
+                                <h4 class="fw-bold text-primary mb-0">
+                                    ₹{{ maid.expected_salary }}
+                                    <small class="text-muted fs-6"> / {% trans "month" %}</small>
+                                </h4>
+                            </div>
+
+                            <div class="col-md-6 ps-md-4">
+                                <label class="small text-muted text-uppercase fw-bold d-block mb-1">
+                                    {% trans "Mobile Number" %}
+                                </label>
+                                <h4 class="fw-bold text-dark mb-0">
+                                    <i class="fas fa-phone-alt me-2 text-primary"></i>
+                                    {{ maid.mobile_number }}
+                                </h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profile Details -->
+                <div class="card border-0 shadow-sm" style="border-radius: 20px;">
+                    <div class="card-body p-5">
+                        <h5 class="fw-bold mb-4">{% trans "Expertise & Skills" %}</h5>
+
+                        <div class="d-flex flex-wrap gap-2 mb-5">
+                            {% for skill in maid.skills_list %}
+                            <div class="p-3 border rounded-3 text-center bg-white" style="min-width: 120px;">
+                                <i class="fas fa-star text-warning mb-2"></i>
+                                <p class="mb-0 fw-bold small text-dark">{{ skill }}</p>
+                            </div>
+                            {% endfor %}
+                        </div>
+
+                        <hr class="my-5 opacity-10">
+
+                        <div class="d-grid gap-3">
+                            {% trans "Booking feature coming soon!" as booking_msg %}
+                            <button class="btn btn-primary btn-lg py-3 fw-bold rounded-pill shadow-sm"
+                                onclick="alert('{{ booking_msg|escapejs }}')">
+                                {% trans "Proceed to Hire" %} {{ maid.first_name }}
+                            </button>
+
+                            <a href="{% url 'maid_list' %}"
+                                class="btn btn-outline-soft btn-lg py-3 fw-bold rounded-pill">
+                                <i class="fas fa-arrow-left me-2"></i>
+                                {% trans "Back to Listings" %}
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4 text-center">
+                    <p class="text-muted small">
+                        <i class="fas fa-shield-alt me-1"></i>
+                        {% trans "Documents of this profile are verified by our team. For safety reasons, direct downloads are not available for customers." %}
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .bg-primary-soft {
+        background-color: #f0f4f9;
+    }
+
+    .bg-success-soft {
+        background-color: #e6f9ed;
+    }
+
+    .btn-outline-soft {
+        border: 1px solid #e0e7ff;
+        color: #4f46e5;
+    }
+
+    .btn-outline-soft:hover {
+        background-color: #f8fafc;
+        color: #3730a3;
+    }
+</style>
+
+{% endblock content %}

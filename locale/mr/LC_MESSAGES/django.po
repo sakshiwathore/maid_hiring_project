@@ -1,0 +1,649 @@
+msgid ""
+msgstr ""
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-01-29 15:52+0530\n"
+"Language: mr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+# ================= SKILLS =================
+#: .\main\forms.py:7
+msgid "Cleaning"
+msgstr "साफसफाई"
+
+#: .\main\forms.py:8
+msgid "Cooking"
+msgstr "स्वयंपाक"
+
+#: .\main\forms.py:9
+msgid "Babysitting"
+msgstr "बाळांची देखभाल"
+
+#: .\main\forms.py:10
+msgid "Elder Care"
+msgstr "ज्येष्ठांची देखभाल"
+
+#: .\main\forms.py:11
+msgid "Laundry"
+msgstr "कपडे धुणे"
+
+#: .\main\forms.py:12
+msgid "Other Household Work"
+msgstr "इतर घरगुती कामे"
+
+#: .\main\forms.py:19 .\main\templates\main\admin\maid_detail.html:41
+msgid "Skills"
+msgstr "कौशल्ये"
+
+# ================= FORM PLACEHOLDERS =================
+#: .\main\forms.py:29
+msgid "Enter your full name"
+msgstr "तुमचे पूर्ण नाव प्रविष्ट करा"
+
+#: .\main\forms.py:31
+msgid "Enter mobile number"
+msgstr "मोबाईल नंबर प्रविष्ट करा"
+
+#: .\main\forms.py:32
+msgid "Enter your location"
+msgstr "तुमचे ठिकाण प्रविष्ट करा"
+
+#: .\main\forms.py:33
+msgid "Enter expected monthly salary"
+msgstr "अपेक्षित मासिक पगार प्रविष्ट करा"
+
+#: .\main\forms.py:38 .\main\templates\main\admin\maid_detail.html:21
+#: .\main\templates\main\register.html:21
+#: .\main\templates\main\register_maid.html:35
+msgid "Full Name"
+msgstr "पूर्ण नाव"
+
+#: .\main\forms.py:39 .\main\templates\main\admin\user_profile.html:49
+#: .\main\templates\main\login.html:33 .\main\templates\main\register.html:26
+msgid "Email Address"
+msgstr "ईमेल पत्ता"
+
+#: .\main\forms.py:40 .\main\templates\main\admin\maid_detail.html:29
+#: .\main\templates\main\admin\user_list.html:30
+#: .\main\templates\main\admin\user_profile.html:58
+#: .\main\templates\main\customer_maid_profile.html:47
+#: .\main\templates\main\register_maid.html:57
+msgid "Mobile Number"
+msgstr "मोबाईल नंबर"
+
+#: .\main\forms.py:41 .\main\templates\main\admin\maid_detail.html:33
+#: .\main\templates\main\admin\user_profile.html:75
+#: .\main\templates\main\maid_list.html:48
+#: .\main\templates\main\maid_list_new.html:53
+#: .\main\templates\main\register_maid.html:68
+msgid "Location"
+msgstr "ठिकाण"
+
+#: .\main\forms.py:42 .\main\templates\main\admin\maid_detail.html:37
+#: .\main\templates\main\customer_maid_profile.html:37
+msgid "Expected Salary"
+msgstr "अपेक्षित पगार"
+
+#: .\main\forms.py:43
+msgid "Aadhaar Document"
+msgstr "आधार दस्तऐवज"
+
+#: .\main\forms.py:44 .\main\templates\main\admin\maid_detail.html:67
+msgid "Police Verification"
+msgstr "पोलीस पडताळणी"
+
+# ================= ADMIN DASHBOARD =================
+#: .\main\templates\main\admin\dashboard.html:4
+#: .\main\templates\main\admin\dashboard.html:10
+#: .\main\templates\main\admin\maid_detail.html:4
+#: .\main\templates\main\admin\user_profile.html:5
+msgid "Admin Dashboard"
+msgstr "प्रशासक डॅशबोर्ड"
+
+#: .\main\templates\main\admin\dashboard.html:19 .\main\views.py:205
+msgid "Total Users"
+msgstr "एकूण वापरकर्ते"
+
+#: .\main\templates\main\admin\dashboard.html:33 .\main\views.py:209
+msgid "Customers"
+msgstr "ग्राहक"
+
+#: .\main\templates\main\admin\dashboard.html:47
+#: .\main\templates\main\index.html:77 .\main\views.py:213
+msgid "Verified Maids"
+msgstr "पडताळलेल्या नोकराणी"
+
+#: .\main\templates\main\admin\dashboard.html:61 .\main\views.py:217
+msgid "Unverified Maids"
+msgstr "असत्यापित मोलकरीण"
+
+# ================= ADMIN MAID VERIFICATION =================
+#: .\main\templates\main\admin\maid_detail.html:4
+#: .\main\templates\main\admin\maid_detail.html:14
+msgid "Maid Verification"
+msgstr "मोलकरीण पडताळणी"
+
+#: .\main\templates\main\admin\maid_detail.html:15
+msgid "Pending Review"
+msgstr "पुनरावलोकन प्रलंबित"
+
+#: .\main\templates\main\admin\maid_detail.html:25
+#: .\main\templates\main\admin\user_list.html:29
+msgid "Email"
+msgstr "ईमेल"
+
+#: .\main\templates\main\admin\maid_detail.html:38
+#: .\main\templates\main\customer_maid_profile.html:41
+#: .\main\templates\main\maid_list.html:131
+#: .\main\templates\main\maid_list_new.html:128
+msgid "month"
+msgstr "महिना"
+
+#: .\main\templates\main\admin\maid_detail.html:46
+#: .\main\templates\main\admin\user_list.html:23
+#: .\main\templates\main\admin\user_profile.html:66
+#: .\main\templates\main\admin\user_profile.html:83
+msgid "Not Provided"
+msgstr "दिले नाही"
+
+#: .\main\templates\main\admin\maid_detail.html:54
+msgid "Documents"
+msgstr "दस्तऐवज"
+
+#: .\main\templates\main\admin\maid_detail.html:59
+msgid "Aadhar Document"
+msgstr "आधार दस्तऐवज"
+
+#: .\main\templates\main\admin\maid_detail.html:61
+#: .\main\templates\main\admin\maid_detail.html:69
+msgid "View / Download"
+msgstr "पहा / डाउनलोड करा"
+
+#: .\main\templates\main\admin\maid_detail.html:82
+msgid "Approve Registration"
+msgstr "नोंदणी मंजूर करा"
+
+#: .\main\templates\main\admin\maid_detail.html:91
+msgid "Reject Registration"
+msgstr "नोंदणी नाकारा"
+
+#: .\main\templates\main\admin\maid_detail.html:100
+msgid "Back to Pending List"
+msgstr "प्रलंबित यादीवर परत जा"
+
+# ================= ADMIN USER LIST =================
+#: .\main\templates\main\admin\user_list.html:15
+#: .\main\templates\main\admin\user_profile.html:116
+msgid "Back to Dashboard"
+msgstr "डॅशबोर्डवर परत जा"
+
+#: .\main\templates\main\admin\user_list.html:28
+msgid "Name"
+msgstr "नाव"
+
+#: .\main\templates\main\admin\user_list.html:31
+msgid "Action"
+msgstr "कृती"
+
+#: .\main\templates\main\admin\user_list.html:88
+msgid "View"
+msgstr "पहा"
+
+#: .\main\templates\main\admin\user_list.html:93
+#: .\main\templates\main\maid_list.html:161
+#: .\main\templates\main\maid_list_new.html:157
+msgid "View Profile"
+msgstr "प्रोफाइल पहा"
+
+#: .\main\templates\main\admin\user_list.html:102
+msgid "No users found in this category."
+msgstr "या श्रेणीमध्ये कोणतेही वापरकर्ते आढळले नाहीत."
+
+#: .\main\templates\main\admin\user_profile.html:5
+msgid "User Profile"
+msgstr "वापरकर्ता प्रोफाइल"
+
+#: .\main\templates\main\admin\user_profile.html:38
+msgid "User"
+msgstr "वापरकर्ता"
+
+#: .\main\templates\main\admin\user_profile.html:92
+msgid "Maid Status"
+msgstr "मोलकरीण स्थिती"
+
+#: .\main\templates\main\admin\user_profile.html:101
+#: .\main\templates\main\maid_list.html:113
+#: .\main\templates\main\maid_list_new.html:114
+msgid "Verified"
+msgstr "सत्यापित"
+
+# ================= COMMON UI =================
+#: .\main\templates\main\base.html:11 .\main\templates\main\base.html:79
+#: .\main\templates\main\base.html:153
+#: .\main\templates\main\customer_maid_profile.html:5
+#: .\main\templates\main\login.html:5 .\main\templates\main\maid_list.html:4
+#: .\main\templates\main\register.html:4
+#: .\main\templates\main\register_maid.html:4
+msgid "Maid Hiring System"
+msgstr "नोकराणी भरती प्रणाली"
+
+#: .\main\templates\main\base.html:113
+msgid "Home"
+msgstr "मुख्यपृष्ठ"
+
+#: .\main\templates\main\base.html:120
+msgid "Welcome"
+msgstr "स्वागत आहे"
+
+#: .\main\templates\main\base.html:125
+msgid "Logout"
+msgstr "लॉग आउट"
+
+#: .\main\templates\main\base.html:131 .\main\templates\main\index.html:41
+#: .\main\templates\main\login.html:5 .\main\templates\main\login.html:53
+#: .\main\templates\main\register.html:62
+msgid "Sign In"
+msgstr "साइन इन करा"
+
+#: .\main\templates\main\base.html:136 .\main\templates\main\index.html:45
+#: .\main\templates\main\login.html:63 .\main\templates\main\register.html:14
+msgid "Create Account"
+msgstr "खाते तयार करा"
+
+#: .\main\templates\main\base.html:153
+msgid "All rights reserved."
+msgstr "सर्व हक्क राखीव."
+
+#: .\main\templates\main\customer_maid_profile.html:5
+msgid "Profile"
+msgstr "प्रोफाइल"
+
+#: .\main\templates\main\customer_maid_profile.html:29
+msgid "Verified Professional"
+msgstr "सत्यापित व्यावसायिक"
+
+#: .\main\templates\main\customer_maid_profile.html:61
+msgid "Expertise & Skills"
+msgstr "तज्ज्ञता आणि कौशल्ये"
+
+#: .\main\templates\main\customer_maid_profile.html:75
+msgid "Booking feature coming soon!"
+msgstr "बुकिंग सुविधा लवकरच येत आहे!"
+
+#: .\main\templates\main\customer_maid_profile.html:78
+msgid "Proceed to Hire"
+msgstr "नियुक्तीसाठी पुढे जा"
+
+#: .\main\templates\main\customer_maid_profile.html:84
+msgid "Back to Listings"
+msgstr "यादीवर परत जा"
+
+# ================= HOME PAGE =================
+#: .\main\templates\main\index.html:17
+msgid "Find Trusted & Verified Maids for Your Home"
+msgstr "तुमच्या घरासाठी विश्वासार्ह आणि पडताळलेल्या नोकराणी शोधा"
+
+#: .\main\templates\main\index.html:21
+msgid ""
+"Hire reliable professionals for cleaning, cooking, baby care, and household "
+"services. Experience a cleaner, more organized life with our verified "
+"experts."
+msgstr ""
+"साफसफाई, स्वयंपाक, बाळांची देखभाल आणि घरगुती सेवांसाठी विश्वासार्ह व्यावसायिकांची "
+"नियुक्ती करा."
+
+#: .\main\templates\main\index.html:27 .\main\templates\main\index.html:130
+#: .\main\templates\main\maid_list.html:4
+msgid "Hire a Maid"
+msgstr "नोकराणी भाड्याने घ्या"
+
+#: .\main\templates\main\index.html:32
+msgid "Register as a Maid"
+msgstr "नोकराणी म्हणून नोंदणी करा"
+
+#: .\main\templates\main\index.html:38
+msgid "Already a member?"
+msgstr "आधीच सदस्य आहात?"
+
+#: .\main\templates\main\index.html:53
+msgid "Home Services"
+msgstr "घरगुती सेवा"
+
+# ================= WHY CHOOSE US =================
+#: .\main\templates\main\index.html:66
+msgid "Why Choose Us"
+msgstr "आम्हालाच का निवडावे"
+
+#: .\main\templates\main\index.html:79
+msgid ""
+"Every professional undergoes a thorough background check and verification "
+"process."
+msgstr "प्रत्येक व्यावसायिकाची सखोल पडताळणी केली जाते."
+
+#: .\main\templates\main\index.html:87
+msgid "Secure Hiring"
+msgstr "सुरक्षित भरती"
+
+#: .\main\templates\main\index.html:89
+msgid "Safe and transparent booking system with secure payment processing."
+msgstr "सुरक्षित पेमेंटसह पारदर्शक बुकिंग प्रणाली."
+
+#: .\main\templates\main\index.html:97
+msgid "Location-based"
+msgstr "ठिकाणावर आधारित"
+
+#: .\main\templates\main\index.html:99
+msgid "Find trusted helpers near your location for faster service."
+msgstr "जलद सेवेसाठी जवळील मदतनीस शोधा."
+
+#: .\main\templates\main\index.html:107
+msgid "Trusted Platform"
+msgstr "विश्वसनीय प्लॅटफॉर्म"
+
+#: .\main\templates\main\index.html:109
+msgid "Trusted by thousands of households for quality and reliability."
+msgstr "हजारो कुटुंबांचा विश्वास."
+
+# ================= CALL TO ACTION =================
+#: .\main\templates\main\index.html:122
+msgid "Ready to find your perfect home helper?"
+msgstr "योग्य घरगुती मदतनीस शोधण्यासाठी तयार आहात का?"
+
+#: .\main\templates\main\index.html:126
+msgid "Join our community today and make household management effortless."
+msgstr "आजच आमच्या समुदायात सामील व्हा."
+
+# ================= AUTH =================
+#: .\main\templates\main\login.html:21
+msgid "Welcome Back"
+msgstr "पुन्हा स्वागत आहे"
+
+#: .\main\templates\main\login.html:24
+msgid "Sign in to your account"
+msgstr "तुमच्या खात्यात साइन इन करा"
+
+#: .\main\templates\main\login.html:43 .\main\templates\main\register.html:44
+msgid "Password"
+msgstr "पासवर्ड"
+
+#: .\main\templates\main\login.html:58
+msgid "Don't have an account?"
+msgstr "आपले खाते नाही आहे का?"
+
+# ================= HIRED MAID FLOW =================
+#: .\main\templates\main\maid_list.html:11
+#: .\main\templates\main\maid_list_new.html:13
+msgid "Find Your Perfect Help"
+msgstr "तुमचा आदर्श मदतनीस शोधा"
+
+#: .\main\templates\main\maid_list.html:13
+#: .\main\templates\main\maid_list_new.html:16
+msgid "Browse our verified network of skilled housemaids ready to help you."
+msgstr ""
+"तुमच्या मदतीसाठी तयार असलेल्या आमच्या कुशल आणि सत्यापित घरकामगारांचे नेटवर्क पाहा."
+
+# ================= MAID LIST =================
+#: .\main\templates\main\maid_list.html:25
+#: .\main\templates\main\maid_list_new.html:29
+msgid "Filters"
+msgstr "फिल्टर्स"
+
+#: .\main\templates\main\maid_list.html:33
+#: .\main\templates\main\maid_list_new.html:37
+msgid "Skill Expertise"
+msgstr "कौशल्य तज्ज्ञता"
+
+#: .\main\templates\main\maid_list.html:36
+#: .\main\templates\main\maid_list_new.html:40
+msgid "All Skills"
+msgstr "सर्व कौशल्ये"
+
+#: .\main\templates\main\maid_list.html:51
+#: .\main\templates\main\maid_list_new.html:58
+msgid "e.g. Mumbai"
+msgstr "उदा. मुंबई"
+
+#: .\main\templates\main\maid_list.html:57
+#: .\main\templates\main\maid_list_new.html:65
+msgid "Salary Range (₹)"
+msgstr "पगार श्रेणी (₹)"
+
+#: .\main\templates\main\maid_list.html:63
+#: .\main\templates\main\maid_list_new.html:72
+msgid "Min"
+msgstr "किमान"
+
+#: .\main\templates\main\maid_list.html:68
+#: .\main\templates\main\maid_list_new.html:79
+msgid "Max"
+msgstr "कमाल"
+
+#: .\main\templates\main\maid_list.html:75
+#: .\main\templates\main\maid_list_new.html:87
+msgid "Apply Filters"
+msgstr "फिल्टर लागू करा"
+
+#: .\main\templates\main\maid_list.html:78
+#: .\main\templates\main\maid_list_new.html:91
+msgid "Reset All"
+msgstr "रीसेट करा"
+
+#: .\main\templates\main\maid_list.html:91
+#, python-format
+msgid ""
+"\n"
+"                    %(count)s verified professional found\n"
+"                    "
+msgid_plural ""
+"\n"
+"                    %(count)s verified professionals found\n"
+"                    "
+msgstr[0] "%(count)s सत्यापित व्यावसायिक सापडला"
+msgstr[1] "%(count)s सत्यापित व्यावसायिक सापडले"
+
+#: .\main\templates\main\maid_list.html:137
+#: .\main\templates\main\maid_list_new.html:134
+msgid "Expertise"
+msgstr "तज्ज्ञता"
+
+#: .\main\templates\main\maid_list.html:150
+#: .\main\templates\main\maid_list_new.html:147
+msgid "Contact Support"
+msgstr "संपर्क सहाय्य"
+
+#: .\main\templates\main\maid_list.html:173
+#: .\main\templates\main\maid_list_new.html:165
+msgid "No Maids Match Your Filters"
+msgstr "तुमच्या फिल्टरशी जुळणारी कोणतीही मोलकरीण सापडली नाही"
+
+#: .\main\templates\main\maid_list.html:175
+#: .\main\templates\main\maid_list_new.html:167
+msgid "Try adjusting your filters or search criteria."
+msgstr "कृपया तुमचे फिल्टर किंवा शोध निकष बदला."
+
+#: .\main\templates\main\maid_list.html:178
+#: .\main\templates\main\maid_list_new.html:171
+msgid "Clear All Filters"
+msgstr "सर्व फिल्टर काढा"
+
+# ================= COMMON UI =================
+msgid "Hire a Maid - Maid Hiring System"
+msgstr "नोकराणी भाड्याने घ्या - नोकराणी भरती प्रणाली"
+
+msgid "verified professionals found"
+msgstr "सत्यापित व्यावसायिक सापडले"
+
+msgid "Register"
+msgstr "नोंदणी करा"
+
+# ================= REGISTER =================
+#: .\main\templates\main\register.html:15
+msgid "Join our community today"
+msgstr "आजच आमच्या समुदायात सामील व्हा"
+
+#: .\main\templates\main\register.html:31
+msgid "Phone Number"
+msgstr "फोन नंबर"
+
+#: .\main\templates\main\register.html:36
+msgid "Select Role"
+msgstr "भूमिका निवडा"
+
+#: .\main\templates\main\register.html:39
+msgid "Customer (Hire a Maid)"
+msgstr "ग्राहक (मोलकरीण नियुक्त करा)"
+
+#: .\main\templates\main\register.html:40
+msgid "Maid (Find Work)"
+msgstr "मोलकरीण (काम शोधा)"
+
+#: .\main\templates\main\register.html:49
+msgid "Confirm Password"
+msgstr "पासवर्डची पुष्टी करा"
+
+#: .\main\templates\main\register.html:56
+msgid "Register Now"
+msgstr "आता नोंदणी करा"
+
+#: .\main\templates\main\register.html:60
+msgid "Already have an account?"
+msgstr "आधीच खाते आहे का?"
+
+# ================= REGISTER MAID =================
+#: .\main\templates\main\register_maid.html:4
+msgid "Register as Maid"
+msgstr "मोलकरीण म्हणून नोंदणी करा"
+
+#: .\main\templates\main\register_maid.html:17
+msgid "Maid Registration Form"
+msgstr "मोलकरीण नोंदणी फॉर्म"
+
+#: .\main\templates\main\register_maid.html:20
+msgid "Fill in your details to join our network of experts"
+msgstr "तज्ज्ञ नेटवर्कमध्ये सामील होण्यासाठी माहिती भरा"
+
+#: .\main\templates\main\register_maid.html:46
+msgid "Email Address (Read-only)"
+msgstr "ईमेल पत्ता (फक्त वाचन)"
+
+#: .\main\templates\main\register_maid.html:79
+msgid "Expected Monthly Salary (₹)"
+msgstr "अपेक्षित मासिक पगार (₹)"
+
+#: .\main\templates\main\register_maid.html:90
+msgid "Skills & Expertise"
+msgstr "कौशल्ये आणि तज्ज्ञता"
+
+#: .\main\templates\main\register_maid.html:113
+msgid "Aadhaar Document (PDF/JPG/PNG)"
+msgstr "आधार दस्तऐवज (PDF/JPG/PNG)"
+
+#: .\main\templates\main\register_maid.html:121
+#: .\main\templates\main\register_maid.html:144
+msgid "Choose File"
+msgstr "फाइल निवडा"
+
+#: .\main\templates\main\register_maid.html:124
+#: .\main\templates\main\register_maid.html:147
+#: .\main\templates\main\register_maid.html:225
+msgid "No file chosen"
+msgstr "कोणतीही फाइल निवडलेली नाही"
+
+#: .\main\templates\main\register_maid.html:136
+msgid "Police Verification (PDF/JPG/PNG)"
+msgstr "पोलीस पडताळणी (PDF/JPG/PNG)"
+
+#: .\main\templates\main\register_maid.html:160
+msgid "Submit Registration"
+msgstr "नोंदणी सबमिट करें"
+
+#: .\main\views.py:64
+msgid "Passwords do not match."
+msgstr "पासवर्ड जुळत नाहीत."
+
+#: .\main\views.py:68
+msgid "Email already registered."
+msgstr "ईमेल आधीच नोंदणीकृत आहे."
+
+#: .\main\views.py:86
+msgid "Account created successfully. Please sign in."
+msgstr "खाते यशस्वीरीत्या तयार झाले आहे."
+
+#: .\main\views.py:115
+msgid "Invalid email or password."
+msgstr "अवैध ईमेल किंवा पासवर्ड."
+
+#: .\main\views.py:137
+msgid "You have already registered as a maid."
+msgstr "तुमची आधीच नोकराणी म्हणून नोंदणी झाली आहे."
+
+#: .\main\views.py:159
+msgid "Registered as Maid successfully. Admin will verify your profile soon."
+msgstr "नोकराणी म्हणून यशस्वीरित्या नोंदणी झाली. ॲडमिन लवकरच तुमच्या प्रोफाईलची पडताळणी करेल."
+
+msgid "Maid registration approved successfully."
+msgstr "मोलकरीण नोंदणी यशस्वीरित्या मंजूर झाली."
+
+msgid "Maid registration rejected."
+msgstr "मोलकरीण नोंदणी नाकारली."
+
+# ================= RAW SKILLS (LOWERCASE) =================
+#~ msgid "cleaning"
+#~ msgstr "साफसफाई"
+
+#~ msgid "cooking"
+#~ msgstr "स्वयंपाक"
+
+#~ msgid "babysitting"
+#~ msgstr "बाळांची देखभाल"
+
+#~ msgid "elder_care"
+#~ msgstr "ज्येष्ठांची देखभाल"
+
+#~ msgid "elder care"
+#~ msgstr "ज्येष्ठांची देखभाल"
+
+#~ msgid "laundry"
+#~ msgstr "कपडे धुणे"
+
+#~ msgid "other household work"
+#~ msgstr "इतर घरगुती कामे"
+
+#~ msgid "Manage users, maids, and verifications"
+#~ msgstr "उपयोगकर्ताओं, मेड आणि सत्यापन का प्रबंधन करें"
+
+#~ msgid "Approved profiles"
+#~ msgstr "स्वीकृत प्रोफाइल"
+
+#, python-brace-format
+#~ msgid ""
+#~ "Hello {name},\n"
+#~ "\n"
+#~ "Your registration as a maid has been verified by the admin. You are now "
+#~ "active in our system."
+#~ msgstr ""
+#~ "नमस्कार {name},\n"
+#~ "\n"
+#~ "मोलकरीण म्हणून तुमची नोंदणी ॲडमिनद्वारे सत्यापित केली गेली आहे. तुम्ही आता आमच्या "
+#~ "सिस्टममध्ये सक्रिय आहात."
+
+#~ msgid "Verified maid successfully"
+#~ msgstr "मोलकरीण यशस्वीरित्या सत्यापित केली"
+
+#, python-brace-format
+#~ msgid ""
+#~ "Hello {name},\n"
+#~ "\n"
+#~ "Your registration as a maid has been rejected by the admin. Please re-"
+#~ "register with correct information."
+#~ msgstr ""
+#~ "नमस्कार {name},\n"
+#~ "\n"
+#~ "मोलकरीण म्हणून तुमची नोंदणी ॲडमिनद्वारे नाकारली गेली आहे. कृपया योग्य माहितीसह पुन्हा "
+#~ "नोंदणी करा."
+
+#~ msgid "Rejected maid registration"
+#~ msgstr "मोलकरीण नोंदणी नाकारली गेली"
+
+#: .\main\templates\main\customer_maid_profile.html:93
+msgid "Documents of this profile are verified by our team. For safety reasons, direct downloads are not available for customers."
+msgstr "या प्रोफाइलच्या कागदपत्रांची आमच्या टीमद्वारे पडताळणी केली गेली आहे. सुरक्षिततेच्या कारणास्तव, ग्राहकांसाठी थेट डाउनलोड उपलब्ध नाही।"

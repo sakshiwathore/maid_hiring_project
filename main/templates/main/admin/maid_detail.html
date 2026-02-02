@@ -1,0 +1,116 @@
+{% extends 'main/base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Maid Verification" %} - {% trans "Admin Dashboard" %}{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-light">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-lg" style="border-radius: 20px;">
+                    <div class="card-body p-5">
+                        <div class="d-flex justify-content-between align-items-center mb-5">
+                            <h2 class="fw-bold mb-0" style="color: var(--primary-indigo);">{% trans "Maid Verification" %}</h2>
+                            <span class="badge bg-warning text-dark rounded-pill px-3 py-2">{% trans "Pending Review" %}</span>
+                        </div>
+
+                        <div class="row g-4 mb-5">
+                            <!-- Basic Info -->
+                            <div class="col-md-6">
+                                <label class="small text-muted d-block">{% trans "Full Name" %}</label>
+                                <h5 class="fw-bold">{{ maid.name }}</h5>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="small text-muted d-block">{% trans "Email" %}</label>
+                                <h5 class="fw-bold">{{ maid.email }}</h5>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="small text-muted d-block">{% trans "Mobile Number" %}</label>
+                                <h5 class="fw-bold">{{ maid.mobile_number }}</h5>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="small text-muted d-block">{% trans "Location" %}</label>
+                                <h5 class="fw-bold">{{ maid.location }}</h5>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="small text-muted d-block">{% trans "Expected Salary" %}</label>
+                                <h5 class="fw-bold text-success">₹{{ maid.expected_salary }}/{% trans "month" %}</h5>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="small text-muted d-block">{% trans "Skills" %}</label>
+                                <h5 class="fw-bold">
+                                    {% for skill in maid.skills_list %}
+                                    {{ skill }}{% if not forloop.last %}, {% endif %}
+                                    {% empty %}
+                                    {% trans "Not Provided" %}
+                                    {% endfor %}
+                                </h5>
+                            </div>
+                        </div>
+
+                        <!-- Documents Section -->
+                        <div class="mb-5">
+                            <h5 class="fw-bold mb-4 border-bottom pb-2">{% trans "Documents" %}</h5>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="p-3 border rounded-3 text-center transition-all hover-lift">
+                                        <i class="fas fa-id-card text-primary fa-2x mb-2"></i>
+                                        <p class="small fw-bold mb-2">{% trans "Aadhar Document" %}</p>
+                                        <a href="{{ maid.aadhaar_document.url }}"
+                                            class="btn btn-outline-primary btn-sm rounded-pill px-4" target="_blank">{% trans "View / Download" %}</a>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="p-3 border rounded-3 text-center transition-all hover-lift">
+                                        <i class="fas fa-file-shield text-info fa-2x mb-2"></i>
+                                        <p class="small fw-bold mb-2">{% trans "Police Verification" %}</p>
+                                        <a href="{{ maid.police_verification.url }}"
+                                            class="btn btn-outline-info btn-sm rounded-pill px-4" target="_blank">{%trans "View / Download" %}</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="row g-3 pt-4 border-top">
+                            <div class="col-md-6">
+                                <form action="{% url 'approve_maid' maid.id %}" method="POST">
+                                    {% csrf_token %}
+                                    <button type="submit"
+                                        class="btn btn-success w-100 py-3 fw-bold rounded-pill shadow-sm">
+                                        <i class="fas fa-check me-2"></i> {% trans "Approve Registration" %}
+                                    </button>
+                                </form>
+                            </div>
+                            <div class="col-md-6">
+                                <form action="{% url 'reject_maid' maid.id %}" method="POST">
+                                    {% csrf_token %}
+                                    <button type="submit"
+                                        class="btn btn-danger w-100 py-3 fw-bold rounded-pill shadow-sm">
+                                        <i class="fas fa-times me-2"></i> {% trans "Reject Registration" %}
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+
+                        <div class="text-center mt-4">
+                            <a href="{% url 'admin_user_list' 'unverified' %}"
+                                class="text-muted text-decoration-none small">
+                                <i class="fas fa-arrow-left me-1"></i> {% trans "Back to Pending List" %}
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .hover-lift:hover {
+        transform: translateY(-3px);
+        border-color: var(--primary-soft-blue) !important;
+    }
+</style>
+{% endblock %}

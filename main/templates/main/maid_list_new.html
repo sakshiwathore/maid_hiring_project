@@ -1,0 +1,173 @@
+{% extends 'main/base.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block title %}{% trans "Hire a Maid - Maid Hiring System" %}{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="py-5 bg-primary-indigo text-white shadow-sm">
+    <div class="container py-4 text-center">
+        <h1 class="fw-bold display-4 mb-3">
+            {% trans "Find Your Perfect Help" %}
+        </h1>
+        <p class="lead opacity-75">
+            {% trans "Browse our verified network of skilled housemaids ready to help you." %}
+        </p>
+    </div>
+</section>
+
+<div class="container py-5">
+    <div class="row g-4">
+
+        <!-- Filter Sidebar -->
+        <div class="col-lg-3">
+            <div class="card border-0 shadow-sm p-4 sticky-top" style="top: 100px; border-radius: 20px;">
+                <h5 class="fw-bold mb-4">
+                    <i class="fas fa-filter me-2 text-primary"></i>
+                    {% trans "Filters" %}
+                </h5>
+
+                <form method="GET" action="{% url 'maid_list' %}">
+
+                    <!-- Skill Filter -->
+                    <div class="mb-4">
+                        <label class="form-label small fw-bold text-muted text-uppercase">
+                            {% trans "Skill Expertise" %}
+                        </label>
+                        <select name="skill" class="form-select shadow-none border-light bg-light">
+                            <option value="">{% trans "All Skills" %}</option>
+                            {% for skill_key, skill_label in distinct_skills %}
+                            <option value="{{ skill_key }}" {% if current_filters.skill==skill_key %}selected{% endif
+                                %}>
+                                {{ skill_label }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <!-- Location Filter -->
+                    <div class="mb-4">
+                        <label class="form-label small fw-bold text-muted text-uppercase">
+                            {% trans "Location" %}
+                        </label>
+                        <input type="text" name="location" class="form-control shadow-none border-light bg-light"
+                            placeholder="{% trans 'e.g. Mumbai' %}" value="{{ current_filters.location|default:'' }}">
+                    </div>
+
+                    <!-- Salary Filter -->
+                    <div class="mb-4">
+                        <label class="form-label small fw-bold text-muted text-uppercase">
+                            {% trans "Salary Range (₹)" %}
+                        </label>
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <input type="number" name="min_salary"
+                                    class="form-control shadow-none border-light bg-light"
+                                    placeholder="{% trans 'Min' %}" value="{{ current_filters.min_salary|default:'' }}">
+                            </div>
+                            <div class="col-6">
+                                <input type="number" name="max_salary"
+                                    class="form-control shadow-none border-light bg-light"
+                                    placeholder="{% trans 'Max' %}" value="{{ current_filters.max_salary|default:'' }}">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary py-2 fw-bold rounded-pill">
+                            {% trans "Apply Filters" %}
+                        </button>
+                        <a href="{% url 'maid_list' %}" class="btn btn-outline-secondary py-2 fw-bold rounded-pill">
+                            {% trans "Reset All" %}
+                        </a>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+
+        <!-- Maid Cards -->
+        <div class="col-lg-9">
+
+            <div class="mb-4 text-muted">
+                {{ maids.count }} {% trans "verified professionals found" %}
+            </div>
+
+            <div class="row g-4">
+
+                {% for maid in maids %}
+                <div class="col-md-6">
+                    <div class="card h-100 border-0 shadow-sm" style="border-radius: 20px;">
+
+                        <div class="position-absolute top-0 end-0 p-3">
+                            <span class="badge bg-success rounded-pill px-3 py-2">
+                                {% trans "Verified" %}
+                            </span>
+                        </div>
+
+                        <div class="card-body p-4">
+
+                            <h5 class="fw-bold mb-1">{{ maid.name }}</h5>
+
+                            <p class="text-muted small mb-1">
+                                <i class="fas fa-map-marker-alt me-1"></i>
+                                {{ maid.location }}
+                            </p>
+
+                            <p class="fw-bold text-primary mb-2">
+                                ₹{{ maid.expected_salary }} / {% trans "month" %}
+                            </p>
+
+                            <!-- Skills -->
+                            <div class="mb-3">
+                                <label class="small text-muted d-block mb-2">
+                                    {% trans "Expertise" %}
+                                </label>
+                                <div class="d-flex flex-wrap gap-1">
+                                    {% for skill in maid.skills_list %}
+                                    <span class="badge bg-light text-dark border">
+                                        {{ skill }}
+                                    </span>
+                                    {% endfor %}
+                                </div>
+                            </div>
+
+                            <div class="mb-3 p-3 bg-light rounded">
+                                <small class="text-muted d-block">
+                                    {% trans "Contact Support" %}
+                                </small>
+                                <strong>
+                                    <i class="fas fa-phone-alt me-1 text-primary"></i>
+                                    {{ maid.mobile_number }}
+                                </strong>
+                            </div>
+
+                            <a href="{% url 'customer_maid_profile' maid.id %}"
+                                class="btn btn-primary-soft w-100 fw-bold rounded-pill">
+                                {% trans "View Profile" %}
+                            </a>
+
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="col-12 text-center py-5">
+                    <h4>{% trans "No Maids Match Your Filters" %}</h4>
+                    <p class="text-muted">
+                        {% trans "Try adjusting your filters or search criteria." %}
+                    </p>
+                    <a href="{% url 'maid_list' %}" class="btn btn-primary rounded-pill px-4">
+                        {% trans "Clear All Filters" %}
+                    </a>
+                </div>
+                {% endfor %}
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
