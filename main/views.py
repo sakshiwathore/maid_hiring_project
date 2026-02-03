@@ -104,11 +104,7 @@ def login_view(request):
 
         if user:
             login(request, user)
-            return redirect(
-                'admin_dashboard'
-                if user.is_staff
-                else 'home'
-            )
+            return redirect('home')
 
         messages.error(
             request,
@@ -302,6 +298,7 @@ def reject_maid(request, maid_id):
 # ==============================
 # MAID LIST (CUSTOMER VIEW)
 # ==============================
+@login_required
 def maid_list_view(request):
     maids = MaidProfile.objects.filter(status='verified')
 
